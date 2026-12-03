@@ -9,6 +9,7 @@ type LandingParts = {
   ideas: string;
   details: string;
   pricing: string;
+  recapVideo: string;
   faq: string;
   closing: string;
   footer: string;
@@ -35,6 +36,10 @@ function EventDetailsSection({ html }: { html: string }) {
 }
 
 function PricingSection({ html }: { html: string }) {
+  return <LandingSection html={html} />;
+}
+
+function RecapVideoSection({ html }: { html: string }) {
   return <LandingSection html={html} />;
 }
 
@@ -68,8 +73,9 @@ async function getTemplate(): Promise<LandingParts> {
     ideas: sections[2] ?? "",
     details: sections[3] ?? "",
     pricing: sections[4] ?? "",
-    faq: sections[5] ?? "",
-    closing: sections[6] ?? "",
+    recapVideo: sections[5] ?? "",
+    faq: sections[6] ?? "",
+    closing: sections[7] ?? "",
     footer: normalizedBody.slice(mainEnd + "</main>".length),
   };
 }
@@ -95,6 +101,7 @@ export async function AntiGravityView() {
           <IdeasSection html={parts.ideas} />
           <EventDetailsSection html={parts.details} />
           <PricingSection html={parts.pricing} />
+          <RecapVideoSection html={parts.recapVideo} />
           <FaqSection html={parts.faq} />
           <ClosingSection html={parts.closing} />
         </main>
