@@ -14,8 +14,8 @@ export function AntiGravityInteractions() {
       month: "2-digit",
       day: "2-digit",
     }).format(new Date());
-    const active = cards.find((card) => card.dataset.active === "true")
-      ?? cards.find((card) => today >= (card.dataset.start ?? "") && today <= (card.dataset.end ?? ""));
+    const active = cards.find((card) => today >= (card.dataset.start ?? "") && today <= (card.dataset.end ?? ""));
+    cards.forEach((card) => card.classList.remove("active"));
 
     if (active) {
       active.classList.add("active");
