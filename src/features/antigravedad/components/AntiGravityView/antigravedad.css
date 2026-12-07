@@ -244,6 +244,46 @@ body.video-open { overflow:hidden; }
 .regular-price { position:relative; z-index:3; margin:44px 0 0; display:flex; justify-content:center; align-items:center; gap:13px; font-size:clamp(1rem,1.5vw,1.25rem); color:#eee7f7; }
 .regular-price > span { width:30px; height:30px; border:2px solid currentColor; border-radius:50%; display:inline-grid; place-items:center; font:700 17px "Space Grotesk"; }
 .regular-price strong { font-size:1.2em; }
+.payment-modal { position:fixed; z-index:2147483647; inset:0; display:grid; place-items:center; padding:24px; }
+.payment-modal[hidden] { display:none; }
+.payment-modal__backdrop { position:absolute; inset:0; border:0; background:rgba(20,6,43,.56); backdrop-filter:blur(12px); cursor:default; }
+.payment-modal__dialog { position:relative; width:min(100%,620px); max-height:min(90dvh,820px); overflow:auto; padding:clamp(30px,5vw,52px); border:1px solid #e7def0; border-radius:34px; color:#240747; background:radial-gradient(circle at 94% 2%,rgba(197,255,0,.38),transparent 22%),radial-gradient(circle at 4% 100%,rgba(227,204,255,.68),transparent 45%),#fff; box-shadow:0 32px 100px rgba(14,0,32,.38); }
+.payment-modal__dialog:focus { outline:none; }
+.payment-modal__close { position:absolute; top:17px; right:18px; width:40px; aspect-ratio:1; border:1px solid #d7c9e5; border-radius:50%; color:#3a1761; background:#fff; font:400 28px/1 "Space Grotesk"; cursor:pointer; }
+.payment-modal__close:hover { border-color:#7b28d4; color:#5917a1; }
+.payment-modal__eyebrow { margin:0 0 10px; color:#6b1db8; font-size:12px; font-weight:800; letter-spacing:.13em; }
+.payment-modal h2 { margin:0; font-size:clamp(2.25rem,5vw,3.6rem); line-height:.94; }
+.payment-modal__amount { display:flex; flex-wrap:wrap; align-items:baseline; gap:10px; margin:22px 0 30px; color:#604c73; }
+.payment-modal__amount span { font-weight:700; }
+.payment-modal__amount strong { color:#3b076b; font:700 30px "Space Grotesk"; letter-spacing:-.055em; }
+.payment-options { display:grid; gap:14px; }
+.payment-option { width:100%; min-height:106px; display:grid; grid-template-columns:52px 1fr auto; align-items:center; gap:15px; padding:17px; border:1px solid #e2d8ed; border-radius:22px; color:inherit; background:#fff; text-align:left; box-shadow:0 8px 22px rgba(54,11,91,.06); cursor:pointer; transition:transform .2s,background .2s,border-color .2s,box-shadow .2s; }
+.payment-option:hover, .payment-option:focus-visible { transform:translateY(-3px); border-color:#8b2ae3; background:#fcfaff; box-shadow:0 14px 28px rgba(75,16,126,.13); outline:none; }
+.payment-option__icon { width:52px; aspect-ratio:1; display:grid; place-items:center; border-radius:16px; color:#29004d; background:#c5ff00; font-size:24px; }
+.payment-option > span:nth-child(2) { display:grid; gap:5px; }
+.payment-option b { font:700 20px "Space Grotesk"; letter-spacing:-.04em; }
+.payment-option small { color:#6d5b7d; font-size:12px; line-height:1.35; }
+.payment-option > span:last-child { color:#6915b9; font-size:24px; }
+.payment-modal__back { width:34px; height:34px; display:grid; place-items:center; margin:0 0 20px; padding:0; border:1px solid #d7c9e5; border-radius:50%; color:#5c267f; background:#fff; font:700 19px/1 "Manrope"; cursor:pointer; }
+.payment-modal__back:hover, .payment-modal__back:focus-visible { border-color:#7b28d4; color:#21003f; outline:none; }
+.transfer-payment-details { display:grid; gap:11px; margin-top:8px; }
+.transfer-payment-details__title { margin:0; color:#321153; font-size:13px; font-weight:800; line-height:1.4; }
+.transfer-details { display:grid; gap:8px; margin:0; }
+.transfer-details div { display:grid; grid-template-columns:minmax(95px,.45fr) 1fr; gap:16px; align-items:center; padding:12px 14px; border:1px solid #e7dff0; border-radius:14px; background:rgba(255,255,255,.76); }
+.transfer-details dt { color:#725c85; font-size:12px; font-weight:800; }
+.transfer-details dd { min-width:0; margin:0; display:flex; align-items:center; justify-content:space-between; gap:10px; font:700 14px/1.4 "Space Grotesk"; overflow-wrap:anywhere; }
+.transfer-details dd > span { min-width:0; overflow-wrap:anywhere; }
+.transfer-details dd > span:not([data-transfer-concept]) { white-space:nowrap; }
+.transfer-details button { flex:none; padding:6px 9px; border:1px solid #d1bde6; border-radius:8px; color:#4d147d; background:#fff; font:800 11px "Manrope"; cursor:pointer; }
+.transfer-details button:hover, .transfer-details button:focus-visible { border-color:#751fc1; background:#f8f1ff; outline:none; }
+.transfer-details button.is-copied { border-color:#9bcc00; color:#315700; background:#efffd0; }
+.transfer-form { display:grid; gap:16px; }
+.transfer-form__hint { margin:-5px 0 1px !important; color:#725c85 !important; }
+.transfer-form label { display:grid; gap:7px; color:#321153; font-size:13px; font-weight:800; }
+.transfer-form input { width:100%; height:48px; padding:0 14px; border:1px solid #d9cbe5; border-radius:13px; color:#210040; background:#fff; font:600 15px "Manrope"; }
+.transfer-form input:focus { outline:3px solid rgba(185,255,0,.34); border-color:var(--lime); }
+.transfer-form p { margin:2px 0 2px; color:#6d5b7d; font-size:12px; line-height:1.5; }
+.transfer-form .button { width:100%; border:0; cursor:pointer; }
 .video-section-white { position:relative; overflow:hidden; padding:88px var(--section-pad); color:#21003f; background:linear-gradient(145deg,#fff 0,#fbf7ff 58%,#f5eaff 100%); }
 .video-section-white:before { content:""; position:absolute; inset:0; pointer-events:none; opacity:.28; background-image:linear-gradient(rgba(94,17,143,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(94,17,143,.1) 1px,transparent 1px); background-size:62px 62px; }
 .recap-video-layout { position:relative; z-index:1; width:min(100%,1160px); margin:auto; display:grid; grid-template-columns:minmax(0,1fr) minmax(400px,.82fr); gap:clamp(48px,8vw,140px); align-items:center; }
@@ -419,6 +459,9 @@ footer > div span { color: var(--muted); }
   .hero-actions { width:100%; flex-direction:column; align-items:flex-start; gap:18px; }
   .manifesto, .day-section, .pricing, .video-section-white, .faq { padding-top:82px; padding-bottom:82px; }
   .pricing, .video-section-white, .faq { padding-inline:16px; }
+  .transfer-details { gap:8px; }
+  .transfer-details div { grid-template-columns:1fr; gap:5px; padding:11px 13px; }
+  .transfer-details dd { font-size:13px; }
   .manifesto { padding-inline:16px; }
   .manifesto h2, .day-heading h2, .pricing h2, .video-section-white h2, .faq h2 { font-size:clamp(2.15rem,10.5vw,2.85rem); overflow-wrap:normal; }
   .gym-copy h2 { font-size:clamp(2rem,9.5vw,2.8rem); line-height:1; }

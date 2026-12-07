@@ -3,6 +3,7 @@ import { Analytics } from "@vercel/analytics/next";
 import "@/styles/globals.css";
 import { SiteHeader } from "@/components/organisms/SiteHeader";
 import { SiteFooter } from "@/components/organisms/SiteFooter";
+import { CookieConsent } from "@/components/organisms/CookieConsent";
 
 const SITE_URL = "https://dekids.com.mx";
 const DEFAULT_DESCRIPTION =
@@ -80,6 +81,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteHeader />
         {children}
         <SiteFooter />
+        <CookieConsent />
         <Analytics />
       </body>
     </html>
