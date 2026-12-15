@@ -35,7 +35,7 @@ export function LandingNavigation({ internal = false }: LandingNavigationProps) 
           </div>
         </details>
       </nav>
-      <a className="nav-cta" href={CONTACT_URL} target="_blank" rel="noopener noreferrer">Conversemos <span>↗</span></a>
+      <a className="nav-cta" href={CONTACT_URL} target="_blank" rel="noopener noreferrer">Conversemos</a>
       <button className="menu" type="button" aria-expanded={menuOpen} aria-label="Abrir menú" onClick={() => setMenuOpen((value) => !value)}>Menú</button>
     </header>
   );
