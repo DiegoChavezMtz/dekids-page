@@ -9,13 +9,7 @@ export function AntiGravityInteractions() {
     if (!root) return;
 
     const cards = [...root.querySelectorAll<HTMLElement>(".price-card")];
-    const today = new Intl.DateTimeFormat("en-CA", {
-      timeZone: "America/Mexico_City",
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-    }).format(new Date());
-    const active = cards.find((card) => today >= (card.dataset.start ?? "") && today <= (card.dataset.end ?? ""));
+    const active = cards[1];
     cards.forEach((card) => card.classList.remove("active"));
 
     if (active) {
@@ -23,7 +17,7 @@ export function AntiGravityInteractions() {
       const tier = active.querySelector(".price-top > span")?.textContent;
       const price = active.querySelector("strong")?.textContent?.trim();
       const status = root.querySelector("#price-status");
-      if (status && tier && price) status.textContent = `Hoy está vigente: ${tier} · ${price}`;
+      if (status && tier && price) status.textContent = `${tier} · ${price}`;
     }
 
     const paymentModal = root.querySelector<HTMLElement>(".payment-modal");
